@@ -1,0 +1,441 @@
+:root {
+    --primary-blue: #0d47a1; /* Azul oscuro */
+    --secondary-red: #f44336; /* Rojo */
+    --accent-green: #4CAF50; /* Verde */
+    --text-color: #333;
+    --light-gray: #f5f5f5;
+    --border-color: #ddd;
+    --shadow-color: rgba(0,0,0,0.1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--light-gray);
+    color: var(--text-color);
+}
+
+/* ------------------- HEADER ------------------- */
+.header {
+    background-color: var(--primary-blue);
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap; 
+    gap: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.header .logo {
+    font-weight: 700;
+    font-size: 28px;
+    flex-shrink: 0;
+}
+/* Esto limitará el tamaño real del gráfico */
+.header .logo img {
+    height: 40px; /* Ajusta este número a tu gusto */
+    width: auto;
+    display: block;
+}
+
+.header .menu {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 18px;
+    padding: 5px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.5); /* Borde sutil para el botón MENÚ */
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.header .menu-toggle {
+    display: none; /* Ocultar en desktop */
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.header .search-bar {
+    flex-grow: 1;
+    max-width: 500px;
+    display: flex;
+    border-radius: 5px;
+    overflow: hidden;
+    background-color: white;
+}
+
+.header .search-bar input {
+    width: 100%;
+    padding: 10px 15px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: var(--text-color);
+}
+
+.header .search-bar button {
+    background-color: var(--secondary-red);
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    color: white;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header .user-icons {
+    display: flex;
+    gap: 20px;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.header .user-icons svg {
+    fill: white;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+}
+
+/* ------------------- CAROUSEL ------------------- */
+.carousel-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 20px;
+    background-color: white;
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    box-sizing: border-box;
+}
+
+.carousel-slide img {
+    width: 100%;
+    display: block;
+    height: auto;
+    object-fit: cover;
+    max-height: 400px; /* Altura máxima para desktop */
+}
+
+.carousel-buttons {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    padding: 0 10px;
+}
+
+.carousel-button {
+    background-color: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 24px;
+    border-radius: 50%; /* Botones circulares */
+    transition: background-color 0.3s ease;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1; /* Para centrar el carácter '‹' o '›' */
+}
+
+.carousel-button:hover {
+    background-color: rgba(0,0,0,0.7);
+}
+
+.carousel-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 5px;
+    /* Fondo para mejor visibilidad de los puntos */
+    background: linear-gradient(to top, rgba(0,0,0,0.2), transparent); 
+}
+
+.dot {
+    height: 10px;
+    width: 10px;
+    margin: 0 5px;
+    background-color: #bbb;
+    border: 2px solid white;
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+}
+
+.dot.active {
+    background-color: var(--primary-blue);
+    border: 2px solid var(--primary-blue); 
+}
+
+
+/* ------------------- PRODUCTS GRID ------------------- */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.product-card {
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 5px var(--shadow-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.product-card img {
+    max-width: 100%;
+    height: 150px; 
+    object-fit: contain; 
+    margin-bottom: 10px;
+}
+
+.product-card h3 {
+    font-size: 1.1em;
+    margin: 10px 0 5px 0;
+    color: var(--text-color);
+    min-height: 40px; /* Altura mínima para títulos de dos líneas */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-card p {
+    margin: 5px 0;
+}
+
+.product-card .price {
+    font-size: 1.3em;
+    color: var(--secondary-red);
+    font-weight: 700;
+}
+
+.product-card .old-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 0.9em;
+    margin-left: 5px;
+}
+
+.product-card .discount {
+    background-color: var(--accent-green);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: 700;
+    margin-left: 10px;
+    display: inline-block;
+}
+
+.product-card .availability {
+    background-color: var(--primary-blue);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    margin-top: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+
+
+.filter-buttons {
+
+    display: flex;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+}
+
+
+
+.filter-btn {
+
+    padding: 8px 16px;
+
+    border: 2px solid var(--primary-blue);
+
+    background: white;
+
+    color: var(--primary-blue);
+
+    border-radius: 20px;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+    font-weight: 500;
+
+}
+
+
+
+.filter-btn:hover, .filter-btn.active {
+
+    background: var(--primary-blue);
+
+    color: white;
+
+}
+
+
+
+.search-highlight {
+
+    background-color: #FFEB3B;
+
+    padding: 2px 4px;
+
+    border-radius: 3px;
+
+    font-weight: bold;
+
+}
+
+
+
+/* ------------------- FOOTER ------------------- */
+
+.footer {
+
+    background-color: #333;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 15px;
+
+    margin-top: 30px;
+
+    font-size: 0.9em;
+
+}
+
+
+
+/* ------------------- RESPONSIVE DESIGN (Móvil) ------------------- */
+
+@media (max-width: 768px) {
+
+    .header {
+
+        justify-content: space-between;
+
+        padding: 10px;
+
+    }
+
+
+
+    .header .logo {
+
+        margin-right: 0;
+
+    }
+
+
+
+    .header .menu {
+
+        display: none; /* Ocultar el menú de 'MENÚ' en móvil */
+
+    }
+
+
+
+    .header .menu-toggle {
+
+        display: block; /* Mostrar el ícono de hamburguesa */
+
+        order: -1; /* Mover al inicio */
+
+    }
+
+    
+
+    .header .search-bar {
+
+        order: 3; /* Mover la barra de búsqueda a una nueva fila */
+
+        width: 100%;
+
+        max-width: none;
+
+        margin: 10px 0 0 0;
+
+    }
+
+
+
+    .header .user-icons {
+
+        order: 2;
+
+        gap: 10px;
+
+    }
+
+
+
+    .carousel-slide img {
+
+        max-height: 250px; /* Reducir altura del banner en móvil */
+
+    }
+
+
+
+    .products-grid {
+
+        padding: 10px;
+
+        gap: 15px;
+
+    }
+
+}

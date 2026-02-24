@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script>
+        // VERIFICACIÓN DE SERVIDOR
+        if (window.location.protocol === 'file:') {
+            alert("¡ERROR!\nEstás abriendo el archivo directamente.\nDebes acceder vía http://localhost/...");
+        }
+
+        // PROTECCIÓN DE RUTA: Si no está logueado, redirigir al login
+        // 1. Chequeo rápido visual
+        if (localStorage.getItem('isLoggedIn') !== 'true') window.location.href = 'login.html';
+        
+        // 2. Chequeo de seguridad real con el servidor
+        fetch('backend/check_session.php')
+            .then(res => res.json())
+            .then(data => {
+                if (!data.loggedIn) {
+                    localStorage.removeItem('isLoggedIn');
+                    window.location.href = 'login.html';
+                }
+            });
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAM - Tienda en Línea</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <link rel="stylesheet" href="vistas_pedidos/header-footer.css">
+        <div class="menu-toggle" id="menuToggle">☰</div>
+        <div class="logo">
+            <img src="vistas_pedidos/uploads/logo.png" alt="Logo TAM">
+        </div>
+        <div class="menu" id="navMenu">
+            <span>☰ MENÚ</span>
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Buscar producto...">
+            <button>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                    <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 
+                             16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 
+                             5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 
+                             4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 
+                             11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 
+                             9.5 11.99 14 9.5 14z"/>
+                </svg>
+            </button>
+        </div>
+        <div class="user-icons">
+            <!-- Icono usuario -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 
+                         1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 
+                         1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+            <!-- Icono notificaciones -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                <path d="M12 22c1.1 0 2-.9 2-2h-4c0 
+                         1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 
+                         1.5v.68C7.63 5.36 6 7.93 6 11v5l-2 
+                         2v1h16v-1l-2-2z"/>
+            </svg>
+            <!-- Icono correo -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                <path d="M20 4H4c-1.1 0-2 .9-2 
+                         2v12c0 1.1.9 2 2 2h16c1.1 0 
+                         2-.9 2-2V6c0-1.1-.9-2-2-2zm0 
+                         14H4V8l8 5 8-5v10zm-8-7L4 
+                         6h16l-8 5z"/>
+            </svg>
+            <!-- Icono favoritos -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                <path d="M12 21.35l-1.45-1.32C5.4 
+                         15.36 2 12.28 2 8.5 2 5.42 
+                         4.42 3 7.5 3c1.74 0 3.41.81 
+                         4.5 2.09C13.09 3.81 14.76 3 
+                         16.5 3 19.58 3 22 5.42 22 
+                         8.5c0 3.78-3.4 6.86-8.55 
+                         11.54L12 21.35z"/>
+            </svg>
+            <!-- Icono carrito -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                <path d="M7 18c-1.1 0-1.99.9-1.99 
+                         2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 
+                         0c-1.1 0-1.99.9-1.99 2s.89 2 
+                         1.99 2 2-.9 2-2-.9-2-2-2zm-2.45-5c.75 
+                         0 1.41-.41 1.75-1.03l3.58-6.49c.37-.66-.11-1.48-.9-1.48H5.21l-.94-2H1v2h2l3.6 
+                         7.59-1.35 2.44C4.85 15.65 6 
+                         17 7.75 17h11.77v-2H7.75l.13-.27.46-1.18h9.86c.77 
+                         0 1.45-.63 1.54-1.39l1.9-8C21.98 
+                         2.39 20.65 2 19.11 2H4.21L3.27 
+                         0H1v2h2l.74 1.48L6.45 13h10.1z"/>
+            </svg>
+        </div>
+    </header>
+
+    <main>
+        <!-- la  Sección de  los Filtros -->
+        <section class="filters-section">
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterByCategory('todos')">Todos</button>
+                <button class="filter-btn" onclick="filterByCategory('consolas')">Consolas</button>
+                <button class="filter-btn" onclick="filterByCategory('laptops')">Laptops</button>
+                <button class="filter-btn" onclick="filterByCategory('celulares')">Celulares</button>
+                <button class="filter-btn" onclick="filterByCategory('accesorios')">Accesorios</button>
+            </div>
+        </section>
+
+        <!-- aqui implementamos el  Carousel -->
+        <section class="carousel-container">
+            <div class="carousel-track" id="carouselTrack">
+                <div class="carousel-slide">
+                    <img src="imagenes/play5.png" alt="Banner superior 1">
+                </div>
+                <div class="carousel-slide">
+                    <img src="imagenes/Pc Escritorio lenovo.Png" alt="Banner superior 2">
+                </div>
+            </div>
+
+            <div class="carousel-buttons">
+                <button class="carousel-button prev-button" aria-label="Anterior">‹</button>
+                <button class="carousel-button next-button" aria-label="Siguiente">›</button>
+            </div>
+
+            <div class="carousel-dots" id="carouselDots">
+                <span class="dot active" data-slide-index="0"></span>
+                <span class="dot" data-slide-index="1"></span>
+            </div>
+        </section>
+
+        <!-- su respectivos  Productos -->
+        <section class="products-grid">
+            <div class="product-card">
+                <img src="imagenes/nintendo.png" alt="Nintendo Switch 2 + Mario Kart">
+                <h3>Nintendo Switch 2 + Mario Kart</h3>
+                <p class="availability">¡Disponible Ya!</p>
+            </div>
+
+            <div class="product-card">
+                <img src="imagenes/Asus.png" alt="Laptop ASUS Vivobook">
+                <h3>Portátil ASUS Vivobook 16</h3>
+                <p>
+                    <span class="price">$3.549.900</span>
+                    <span class="old-price">$6.600.000</span>
+                    <span class="discount">-46%</span>
+                </p>
+            </div>
+
+            <div class="product-card">
+                <img src="imagenes/camaraa.png" alt="Cámara Insta360">
+                <h3>Cámara Insta360 Ace Pro 2</h3>
+                <p>
+                    <span class="price">$1.679.726</span>
+                    <span class="old-price">$2.269.900</span>
+                    <span class="discount">-26%</span>
+                </p>
+            </div>
+
+            <div class="product-card">
+                <img src="imagenes/celular.png" alt="Celular Motorola Edge 50">
+                <h3>Celular Motorola Edge 50 Fusion</h3>
+                <p>
+                    <span class="price">$999.900</span>
+                    <span class="old-price">$2.229.900</span>
+                    <span class="discount">-56%</span>
+                </p>
+            </div>
+            
+            <div class="product-card">
+                <img src="imagenes/Asus.png" alt="Laptop ASUS Intel Core">
+                <h3>Portátil ASUS Intel Core i9</h3>
+                <p>
+                    <span class="price">$3.469.900</span>
+                    <span class="old-price">$9.379.800</span>
+                    <span class="discount">-63%</span>
+                </p>
+            </div>
+
+            <div class="product-card">
+                <img src="imagenes/msi.png" alt="Portátil Gamer MSI Katana">
+                <h3>Portátil Gamer MSI Katana 17.3"</h3>
+                <p class="price">$12.499.000</p>
+            </div>
+
+            <div class="product-card">
+                <img src="imagenes/Combo Teclado.png" alt="Combo Kalley">
+                <h3>Combo Kalley Atlléntrico Teclado</h3>
+                <p class="price">$199.900</p>
+            </div>
+
+            <div class="product-card">
+                <img src="imagenes/play5.png" alt="Consola PS5 Digital">
+                <h3>Consola PS5 Digital 1TB Slim</h3>
+                <p class="price">$2.599.000</p>
+            </div>
+
+            <div class="product-card">
+                <img src="imagenes/lenovo.png" alt="Computador All In One LENOVO">
+                <h3>Computador All In One LENOVO IdeaCentre AIO</h3>
+                <p class="price">$3.599.000</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        &copy; 2025 TAM | Información | Soporte
+    </footer>
+
+    <script>
+        // =====================================================
+        // este es el carousel de filtos y busquedad acosta
+        // =====================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            // CAROUSEL
+            let currentSlide = 0;
+            const slides = document.querySelectorAll('.carousel-slide');
+            const totalSlides = slides.length;
+            const track = document.getElementById('carouselTrack');
+            const dots = document.querySelectorAll('.dot');
+            
+            function moveToSlide(slideIndex) {
+                if (slideIndex < 0) slideIndex = totalSlides - 1;
+                if (slideIndex >= totalSlides) slideIndex = 0;
+                
+                currentSlide = slideIndex;
+                track.style.transform = `translateX(-${currentSlide * 100}%)`;
+                
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentSlide);
+                });
+            }
+            
+            document.querySelector('.prev-button').addEventListener('click', () => {
+                moveToSlide(currentSlide - 1);
+            });
+            
+            document.querySelector('.next-button').addEventListener('click', () => {
+                moveToSlide(currentSlide + 1);
+            });
+            
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    moveToSlide(index);
+                });
+            });
+            
+            setInterval(() => {
+                moveToSlide(currentSlide + 1);
+            }, 5000);
+
+            // aqui esta su 
+            //  BÚSQUEDA DINÁMICA me imagino que cuando se conecta ala bases de datos cambian
+            const searchInput = document.querySelector('.search-bar input');
+            const productCards = document.querySelectorAll('.product-card');
+            
+            function filterProducts() {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                
+                productCards.forEach(card => {
+                    const productName = card.querySelector('h3').textContent.toLowerCase();
+                    const matchesSearch = productName.includes(searchTerm) || 
+                                        card.textContent.toLowerCase().includes(searchTerm);
+                    
+                    card.style.display = matchesSearch || searchTerm === '' ? 'flex' : 'none';
+                });
+                
+                highlightSearchResults(searchTerm);
+            }
+            
+            function highlightSearchResults(searchTerm) {
+                if (searchTerm === '') return;
+                
+                productCards.forEach(card => {
+                    const productName = card.querySelector('h3');
+                    const text = productName.textContent;
+                    
+                    if (text.toLowerCase().includes(searchTerm.toLowerCase())) {
+                        const highlightedText = text.replace(
+                            new RegExp(searchTerm, 'gi'),
+                            match => `<span class="search-highlight">${match}</span>`
+                        );
+                        productName.innerHTML = highlightedText;
+                    }
+                });
+            }
+            
+            searchInput.addEventListener('input', filterProducts);
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') filterProducts();
+            });
+            document.querySelector('.search-bar button').addEventListener('click', filterProducts);
+        });
+
+        // FUNCIÓN DE CERRAR SESIÓN
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('currentUser');
+            // Llamar al archivo PHP para destruir la sesión del servidor
+            window.location.href = 'backend/logout.php';
+        }
+
+        // FILTROS POR CATEGORÍA
+        function filterByCategory(category) {
+            const productCards = document.querySelectorAll('.product-card');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            // Actualizar botones activos
+            filterBtns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            productCards.forEach(card => {
+                const productName = card.querySelector('h3').textContent.toLowerCase();
+                let matchesCategory = false;
+                
+                switch(category) {
+                    case 'consolas':
+                        matchesCategory = productName.includes('switch') || 
+                                        productName.includes('ps5') || 
+                                        productName.includes('playstation');
+                        break;
+                    case 'laptops':
+                        matchesCategory = productName.includes('portátil') || 
+                                        productName.includes('laptop') || 
+                                        productName.includes('asus') || 
+                                        productName.includes('lenovo') ||
+                                        productName.includes('msi');
+                        break;
+                    case 'celulares':
+                        matchesCategory = productName.includes('celular') || 
+                                        productName.includes('motorola') || 
+                                        productName.includes('edge');
+                        break;
+                    case 'accesorios':
+                        matchesCategory = productName.includes('combo') || 
+                                        productName.includes('teclado') || 
+                                        productName.includes('cámara');
+                        break;
+                    default:
+                        matchesCategory = true;
+                }
+                
+                card.style.display = matchesCategory ? 'flex' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

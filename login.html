@@ -1,0 +1,190 @@
+<!-- e:\proyecto_de_tam_acosta\proyecto de tam acosta\acosta\login.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - TAM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+    <div class="login-card">
+        <div class="login-header">
+            <img src="vistas_pedidos\uploads\logo.png" alt="TAM Logo" style="max-height: 50px; background: var(--primary-blue); padding: 5px; border-radius: 4px;">
+        </div>
+        
+        <div class="login-tabs">
+            <div class="login-tab active" id="tabLogin" onclick="switchTab('login')">Iniciar Sesión</div>
+            <div class="login-tab" id="tabRegister" onclick="switchTab('register')">Registrarse</div>
+        </div>
+
+        <!-- Formulario de Login -->
+        <form id="loginForm" class="auth-form active">
+            <div class="form-group">
+                <label>Usuario</label>
+                <input type="text" id="loginUser" required placeholder="Ingresa tu usuario">
+            </div>
+            <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" id="loginPass" required placeholder="Ingresa tu contraseña">
+            </div>
+            <button type="submit" class="btn-block">Ingresar</button>
+            <p id="loginMessage" class="message error"></p>
+        </form>
+
+        <!-- Formulario de Registro -->
+        <form id="registerForm" class="auth-form">
+            <div class="form-group">
+                <label>Nombre Completo</label>
+                <input type="text" id="regNombre" required placeholder="Tu nombre completo">
+            </div>
+            <div class="form-group">
+                <label>Identificación</label>
+                <input type="number" id="regId" required placeholder="Cédula o ID">
+            </div>
+            <div class="form-group">
+                <label>Fecha de Nacimiento</label>
+                <input type="date" id="regFecha" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="regEmail" required placeholder="correo@ejemplo.com">
+            </div>
+            <div class="form-group">
+                <label>Nuevo Usuario</label>
+                <input type="text" id="regUser" required placeholder="Elige un usuario">
+            </div>
+            <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" id="regPass" required placeholder="Elige una contraseña">
+            </div>
+            <button type="submit" class="btn-block">Registrarse</button>
+            <p id="regMessage" class="message success"></p>
+        </form>
+    </div>
+
+    <script>
+        // VERIFICACIÓN DE SERVIDOR: Detectar si se abre como archivo local
+        if (window.location.protocol === 'file:') {
+            alert("¡ERROR CRÍTICO!\n\nEstás abriendo el archivo directamente (file://).\nPHP y la Base de Datos NO funcionarán así.\n\nSOLUCIÓN:\n1. Mueve tu carpeta de proyecto dentro de 'htdocs' en XAMPP.\n2. Abre el navegador y entra a: http://localhost/tu_carpeta/login.html");
+        }
+
+        // Verificar si ya está logueado
+        fetch('backend/check_session.php')
+            .then(response => response.json())
+            .then(data => {
+                if (data.loggedIn) {
+                    window.location.href = 'index.html';
+                }
+            })
+            .catch(err => console.log('Error verificando sesión', err));
+
+        function switchTab(tab) {
+            document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+            
+            if (tab === 'login') {
+                document.getElementById('tabLogin').classList.add('active');
+                document.getElementById('loginForm').classList.add('active');
+            } else {
+                document.getElementById('tabRegister').classList.add('active');
+                document.getElementById('registerForm').classList.add('active');
+            }
+            // Limpiar mensajes
+            document.getElementById('loginMessage').textContent = '';
+            document.getElementById('regMessage').textContent = '';
+        }
+
+        // Lógica de Registro
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Recopilar todos los datos del formulario
+            const data = {
+                nombre: document.getElementById('regNombre').value.trim(),
+                identificacion: document.getElementById('regId').value.trim(),
+                fecha_nacimiento: document.getElementById('regFecha').value,
+                email: document.getElementById('regEmail').value.trim(),
+                username: document.getElementById('regUser').value.trim(),
+                password: document.getElementById('regPass').value.trim()
+            };
+
+            const msg = document.getElementById('regMessage');
+
+            if (!data.username || !data.password || !data.nombre || !data.identificacion) {
+                msg.className = 'message error';
+                msg.textContent = 'Por favor completa todos los campos.';
+                return;
+            }
+
+            // Enviar datos al backend PHP
+            fetch('backend/register_backend.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.text()) // Obtener texto primero para depurar errores de PHP
+            .then(text => {
+                try {
+                    return JSON.parse(text);
+                } catch (e) {
+                    console.error("Respuesta del servidor no es JSON:", text);
+                    throw new Error("Error en el servidor: " + text);
+                }
+            })
+            .then(data => {
+                if (data.success) {
+                    msg.className = 'message success';
+                    msg.textContent = '¡Registro exitoso! Ahora puedes iniciar sesión.';
+                    document.getElementById('registerForm').reset();
+                    setTimeout(() => switchTab('login'), 2000);
+                } else {
+                    msg.className = 'message error';
+                    msg.textContent = data.message;
+                }
+            })
+            .catch(error => {
+                console.error(error);
+                msg.className = 'message error';
+                msg.textContent = 'Error de conexión o servidor. Revisa la consola.';
+            });
+        });
+
+        // Lógica de Login
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const user = document.getElementById('loginUser').value.trim();
+            const pass = document.getElementById('loginPass').value.trim();
+            const msg = document.getElementById('loginMessage');
+
+            fetch('backend/login_backend.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: user, password: pass })
+            })
+            .then(response => response.text())
+            .then(text => {
+                try {
+                    return JSON.parse(text);
+                } catch (e) {
+                    console.error("Respuesta del servidor no es JSON:", text);
+                    throw new Error("Error en el servidor.");
+                }
+            })
+            .then(data => {
+                if (data.success) {
+                    localStorage.setItem('isLoggedIn', 'true'); // Mantener para UX rápida
+                    window.location.href = 'index.html';
+                } else {
+                    msg.textContent = data.message;
+                }
+            })
+            .catch(error => {
+                console.error(error);
+                msg.textContent = 'Error de conexión. Revisa la consola.';
+            });
+        });
+    </script>
+</body>
+</html>

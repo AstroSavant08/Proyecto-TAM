@@ -1,0 +1,4 @@
+jaiver y Alejandro, deberán con el catalogo, funcionalidad de carrito, y posibilidad de reseña, buscar la manera de que se conecte y acople al proyecto, con sus conocimientos y ayuda de IA, favor usar el header, se contempla usar nuevos iconos ( porque el header de esta versión no contiene redireaccionamiento a esas paginas, para mayor usabilidad y funcionamiento de la plataforma, conecten con la base de datos todo esas 3 funcionalidades por favor.
+
+
+Juan peinado y Angello, al igual que el anterior grupo, favor acoplar correctamente el archivo de PEDIDOS, que compartire via Whatsapp, ( el cual fue enviado por yeraldine ) y que se conecte y guarde información real ( momentánea ) en la base de datos, de igual manera, nos apoyamos con la IA y conocimientos previos, no se asegura que no abra problema con la base de datos, y de ser asi, informarme por favor para soluccionarlo lo antes posible, no ha de tardarse mucho este proceso.
